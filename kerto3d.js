@@ -395,11 +395,11 @@ function init(T, makeRoom) {
     if (k === 'hero') {
       const f = q('.stack .frame:nth-child(2)'); if (!f) return null;
       const r = f.getBoundingClientRect(); if (r.width < 20) return null;
-      return { key: 'hero', x: r.left + r.width / 2, y: r.top + r.height * 0.015, s: clamp(r.width * 0.27, 26, 58) };
+      return { key: 'hero', x: r.left + r.width / 2, y: r.top + r.height * 0.015, s: clamp(r.width * 0.42, 36, 92) };
     }
     if (k === 'stats') {
       const card = q('.stat-card'); if (!card) return null;
-      const r = card.getBoundingClientRect(); const s = clamp(r.width * 0.032, 28, 50);
+      const r = card.getBoundingClientRect(); const s = clamp(r.width * 0.048, 38, 72);
       if (small) return { key: 'stats', x: r.right - s * 1.7, y: r.top + 2, s };
       const sts = card.querySelectorAll('.stat'); const i = Math.min(hop, sts.length - 1);
       const sr = sts[i].getBoundingClientRect();
@@ -408,23 +408,23 @@ function init(T, makeRoom) {
     if (k === 'about') {
       const h = q('#about-title'); if (!h) return null;
       const rs = textRects(h); const last = rs[rs.length - 1]; if (!last) return null;
-      const s = clamp(last.height * 0.3, 24, 50);
+      const s = clamp(last.height * 0.45, 34, 72);
       return { key: 'about', x: last.right + s * 1.3, y: last.bottom - last.height * 0.14, s, wave: true };
     }
     if (k === 'work') {
       const chips = document.querySelectorAll('#filters .chip'); const last = chips[chips.length - 1]; if (!last) return null;
-      const r = last.getBoundingClientRect(); const s = clamp(r.height * 0.8, 26, 34);
+      const r = last.getBoundingClientRect(); const s = clamp(r.height * 1.2, 36, 52);
       if (r.right + s * 2.2 < W) return { key: 'work', x: r.right + s * 1.3, y: r.bottom, s, tint: filterTint };
       return null;
     }
     if (k === 'brands') {
       const m = q('.brands .marquee'); if (!m) return null;
-      const r = m.getBoundingClientRect(); const s = clamp(r.height * 0.32, 24, 46);
+      const r = m.getBoundingClientRect(); const s = clamp(r.height * 0.48, 34, 66);
       return { key: 'brands', x: W * 0.5 + Math.sin(clock * 0.45) * Math.min(W * 0.3, 420), y: r.top + 4, s, wave: true, tint: 'butter', surf: true };
     }
     if (k === 'services') {
       const c = q('.svc'); if (!c) return null;
-      const r = c.getBoundingClientRect(); const s = clamp(r.width * 0.1, 26, 44);
+      const r = c.getBoundingClientRect(); const s = clamp(r.width * 0.15, 36, 64);
       return { key: 'services', x: r.right - s * 1.9, y: r.top + 2, s };
     }
     if (k === 'process') {
@@ -432,28 +432,28 @@ function init(T, makeRoom) {
       const r = tl.getBoundingClientRect();
       procP = clamp((H * 0.78 - r.top) / (H * 0.5), 0, 1);
       if (small || W < 820) return null;
-      const s = clamp(r.width * 0.026, 24, 40);
+      const s = clamp(r.width * 0.04, 34, 58);
       return { key: 'process', x: r.left + 12 + procP * (r.width - 24), y: r.top + 11, s, walk: true };
     }
     if (k === 'contact') {
       if (small) {
         const h = q('#contact-title'); const rs = h ? textRects(h) : []; const last = rs[rs.length - 1];
-        if (!last) return null; const s = clamp(last.height * 0.34, 26, 40);
+        if (!last) return null; const s = clamp(last.height * 0.5, 30, 46);
         if (last.right + s * 2.4 > W) return null;
         return { key: 'contact', x: last.right + s * 1.3, y: last.bottom - last.height * 0.12, s, wave: true };
       }
       const l = q('#contact .links'); if (!l) return null;
-      const r = l.getBoundingClientRect(); const s = clamp(r.width * 0.04, 28, 52);
+      const r = l.getBoundingClientRect(); const s = clamp(r.width * 0.06, 40, 76);
       return { key: 'contact', x: r.right - s * 1.7, y: r.top + 2, s, wave: true };
     }
     if (k === 'foot') {
       const d = q('.foot-mark i'); if (!d) return anchorFor('contact');
       const r = d.getBoundingClientRect(); if (r.width < 4) return anchorFor('contact');
-      return { key: 'foot', x: r.left + r.width / 2, y: r.bottom, s: clamp(r.width * 0.66, 16, 60) };
+      return { key: 'foot', x: r.left + r.width / 2, y: r.bottom, s: clamp(r.width * 1.0, 22, 90) };
     }
     return null;
   }
-  const dockA = () => { const s = isSmall() ? 21 : 27; return { key: 'dock', x: W - s * 2.3, y: H - 8, s }; };
+  const dockA = () => { const s = isSmall() ? 30 : 40; return { key: 'dock', x: W - s * 2.3, y: H - 8, s }; };
   const ok = (a) => a && a.y > 86 && a.y < H + 2 && a.x > 10 && a.x < W - 10;
 
   /* ---------------- loop ---------------- */
