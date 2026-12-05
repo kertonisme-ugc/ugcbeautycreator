@@ -1182,24 +1182,61 @@ if (document.readyState === "complete") setTimeout(startDoodles, 2600); else add
 })();
 </script>
 <script type="module" src="kerto3d.js"></script>
+<style>
+.frame.has-video.needs-tap .play{display:grid}
+.work .frame .tp{display:none}
+.work .frame.has-video.needs-tap .tp{position:absolute;left:50%;top:50%;z-index:4;display:grid;place-items:center;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:color-mix(in srgb,var(--cap-bg) 74%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 8px 20px -10px rgba(36,6,15,.5);pointer-events:none}
+.work .frame .tp::before{content:"";border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent var(--cap-fg);margin-left:4px}
+</style>
 <script>
-// Cadangan autoplay: kalau browser menahan video otomatis (mis. iPhone mode hemat daya atau browser di dalam aplikasi),
-// video yang kelihatan langsung diputar begitu halaman disentuh/diklik, dan diputar lagi waktu tab dibuka kembali.
+// Video & tap di HP, termasuk browser di dalam aplikasi (TikTok, Instagram, dll.):
+// - geser/scroll yang kebetulan mulai di atas video tidak dihitung sebagai ketukan, jadi tidak tiba-tiba pindah ke TikTok
+// - kalau aplikasi menahan autoplay, video menampilkan tombol play; ketukan pertama memutar videonya, ketukan berikutnya baru membuka TikTok
+// - setiap ketukan di halaman ikut menyalakan video yang sedang kelihatan
 (function(){
-  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  function inView(v){ var r = v.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < innerHeight; }
-  function kick(){
-    Array.prototype.forEach.call(document.querySelectorAll("video.fv"), function(v){
-      if (v.hidden || !v.paused || !inView(v)) return;
-      v.muted = true; v.playsInline = true;
-      var p = v.play(); if (p && p.catch) p.catch(function(){});
-    });
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function mark(v, need){
+    var f = v && v.closest && v.closest(".frame"); if (!f) return;
+    if (need && f.closest(".work") && !f.querySelector(".tp")) { var s = document.createElement("span"); s.className = "tp"; s.setAttribute("aria-hidden", "true"); f.appendChild(s); }
+    f.classList.toggle("needs-tap", !!need);
   }
-  ["touchend", "pointerdown", "keydown"].forEach(function(ev){ addEventListener(ev, kick, {passive: true}); });
-  var st = 0; addEventListener("scroll", function(){ clearTimeout(st); st = setTimeout(kick, 250); }, {passive: true});
+  var op = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function(){
+    var v = this, p = op.apply(v, arguments);
+    if (v.classList && v.classList.contains("fv") && p && p.then) p.then(function(){ mark(v, false); }, function(err){ if (err && err.name === "NotAllowedError") mark(v, true); });
+    return p;
+  };
+  document.addEventListener("playing", function(e){ if (e.target && e.target.classList && e.target.classList.contains("fv")) mark(e.target, false); }, true);
+  function inView(v){ var r = v.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < innerHeight; }
+  function start(v){ v.muted = true; v.playsInline = true; var p = v.play(); if (p && p.catch) p.catch(function(){}); }
+  function kick(){
+    if (reduce) return;
+    Array.prototype.forEach.call(document.querySelectorAll("video.fv"), function(v){ if (!v.hidden && v.paused && inView(v)) start(v); });
+  }
+  function check(){
+    Array.prototype.forEach.call(document.querySelectorAll("video.fv"), function(v){ if (!v.hidden && v.paused && inView(v) && !reduce) mark(v, true); });
+  }
+  // bedakan ketukan asli dari geser/scroll
+  var T = {t: 0, x: 0, y: 0, sy: 0, moved: false, prev: 0}, lastScroll = 0, st = 0;
+  addEventListener("touchstart", function(e){ var p = e.touches && e.touches[0]; if (!p) return; T = {t: Date.now(), x: p.clientX, y: p.clientY, sy: scrollY, moved: false, prev: lastScroll}; }, {passive: true, capture: true});
+  addEventListener("touchmove", function(e){ var p = e.touches && e.touches[0]; if (p && (Math.abs(p.clientX - T.x) > 10 || Math.abs(p.clientY - T.y) > 10)) T.moved = true; }, {passive: true, capture: true});
+  addEventListener("scroll", function(){ lastScroll = Date.now(); clearTimeout(st); st = setTimeout(kick, 250); }, {passive: true});
+  function bogus(){
+    var now = Date.now(); if (now - T.t > 1500) return false;
+    return T.moved || Math.abs(scrollY - T.sy) > 6 || (T.t - T.prev) < 200 || (now - T.t) > 800;
+  }
+  document.addEventListener("click", function(e){
+    var el = e.target && e.target.closest ? e.target.closest("a.frame, .frame.has-video, a.watch") : null;
+    if (el && bogus()) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+    if (el && el.matches("a.frame")) {
+      var v = el.querySelector("video.fv");
+      if (v && !v.hidden && v.paused && !reduce) { e.preventDefault(); e.stopImmediatePropagation(); start(v); kick(); return; }
+    }
+    kick();
+  }, true);
   document.addEventListener("visibilitychange", function(){ if (!document.hidden) kick(); });
   addEventListener("pageshow", kick);
-  setTimeout(kick, 1500); setTimeout(kick, 4000);
+  setTimeout(kick, 1500); setTimeout(function(){ kick(); setTimeout(check, 600); }, 4000);
 })();
 </script>
 </body>
