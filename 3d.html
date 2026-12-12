@@ -105,14 +105,6 @@ h3{font-family:var(--f-body)}
 @keyframes twinkle{0%,100%{opacity:1;transform:scale(1) rotate(0)}50%{opacity:.45;transform:scale(.7) rotate(45deg)}}
 
 /* ---------- intro splash ---------- */
-.intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--glaze);color:var(--on-glaze);pointer-events:none;
-animation:introOut .9s cubic-bezier(.76,0,.24,1) 1.25s forwards}
-.intro::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 50%,var(--glaze-2),transparent 70%);opacity:.8}
-.intro span{position:relative;font-family:var(--f-serif);font-style:italic;font-size:clamp(84px,18vw,240px);line-height:1;letter-spacing:-.03em;
-animation:introWord 1.25s cubic-bezier(.2,.8,.2,1) both}
-.intro span i{font-style:normal;color:var(--butter)}
-.intro b{position:absolute;bottom:12%;font:500 12px var(--f-mono);letter-spacing:.3em;text-transform:uppercase;opacity:0;animation:fadeIn .5s ease .45s forwards}
-@keyframes introWord{0%{opacity:0;transform:translateY(40%) scale(.9);filter:blur(14px)}55%{opacity:1;transform:none;filter:blur(0)}100%{transform:scale(1.04)}}
 @keyframes introOut{to{clip-path:inset(0 0 100% 0);visibility:hidden}}
 @keyframes fadeIn{to{opacity:.85}}
 html.seen .intro{display:none}
@@ -470,9 +462,6 @@ html.k3d-hover,html.k3d-hover *{cursor:pointer}
 .timeline li::before{transition:transform .3s ease,background-color .3s ease}
 .timeline li.done::before{background:var(--glaze);transform:scale(1.15)}
 @media (max-width:820px){.timeline::after{left:10px;top:6px;width:4px;height:calc(var(--p,0) * (100% - 12px))}}
-.intro span i{position:relative;display:inline-block}
-.intro span i::before{content:"";position:absolute;left:50%;top:-1em;width:.16em;height:.16em;margin-left:-.08em;border-radius:50% 0 50% 50%;background:var(--butter);transform:rotate(-45deg);opacity:0;animation:dropFall .6s cubic-bezier(.6,0,.9,.5) .5s both}
-@keyframes dropFall{0%{opacity:0;top:-1.1em}15%{opacity:1}85%{opacity:1;top:.42em}100%{opacity:0;top:.48em}}
 /* ---------- detail playful: keycap, doodle, wordmark, stiker ---------- */
 .links{gap:16px}
 .link-card{--k:#FF8DB8;--kd:#C3104F;--ki:#2A0812;position:relative;border:0;border-radius:20px;padding:18px 18px 20px;color:var(--ki);background:var(--k);background:linear-gradient(180deg,color-mix(in srgb,var(--k) 60%,#fff) 0%,var(--k) 62%);box-shadow:0 8px 0 var(--kd),0 18px 26px -12px rgba(36,6,15,.5),inset 0 2px 0 rgba(255,255,255,.6),inset 0 -4px 0 rgba(0,0,0,.07);transform:translateY(0);transition:transform .12s ease,box-shadow .12s ease}
@@ -507,10 +496,137 @@ html.k3d .foot-mark i{opacity:0}
 .hero .sticker.dragging{cursor:grabbing;z-index:7;box-shadow:0 24px 40px -16px rgba(36,6,15,.6)}
 @media (prefers-reduced-motion:reduce){.doodle path{transition:none}}
 @media (max-width:760px){.hero-visual{margin-top:88px}}
+/* ================= Storyboard 3D (scene 00–07) ================= */
+/* 00 · Intro: pipet → tetes → titik vero. → Kerto lahir */
+html.seen .intro{display:none}
+.intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#24060F;color:#FFF1F5;pointer-events:auto;cursor:pointer;overflow:hidden;
+animation:introOut .5s cubic-bezier(.76,0,.24,1) 2s forwards}
+.intro::before{content:"";position:absolute;inset:0;background:radial-gradient(55% 45% at 50% 52%,rgba(227,18,90,.32),transparent 70%)}
+.intro.skip{animation:introOut .35s cubic-bezier(.76,0,.24,1) forwards}
+.in-c{position:relative;display:inline-block;font-family:var(--f-serif);font-style:italic;font-size:clamp(84px,18vw,240px);line-height:1;letter-spacing:-.03em;animation:inWord .8s cubic-bezier(.2,.8,.2,1) both}
+.in-d{position:relative;display:inline-block;width:.2em;height:.2em;margin-left:.01em}
+.in-dot{position:absolute;left:0;bottom:.02em;width:.17em;height:.17em;border-radius:50%;background:var(--glaze);transform:scale(0);animation:inDot .45s cubic-bezier(.3,1.6,.5,1) .95s both}
+.in-pip{position:absolute;left:50%;bottom:1.05em;width:.34em;margin-left:-.17em;animation:inPip 1.25s cubic-bezier(.3,.7,.3,1) .1s both;transform-origin:50% 0}
+.in-pip svg{display:block;width:100%;height:auto}
+.in-drop{position:absolute;left:50%;bottom:1.05em;width:.08em;height:.1em;margin-left:-.04em;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#FF5FA2;opacity:0;animation:inDrop .3s cubic-bezier(.6,0,.9,.5) .66s both}
+.intro b{position:absolute;bottom:12%;font:500 12px var(--f-mono);letter-spacing:.3em;text-transform:uppercase;opacity:0;animation:fadeIn .5s ease .45s forwards}
+.in-skip{position:absolute;bottom:6%;font:500 11px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,241,245,.55)}
+@keyframes inWord{from{opacity:0;transform:translateY(24%) scale(.94);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+@keyframes inPip{0%{opacity:0;transform:translateY(-60%)}25%{opacity:1;transform:none}45%{transform:scaleY(.86)}55%{transform:none}80%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-70%)}}
+@keyframes inDrop{0%{opacity:1;bottom:1.05em}90%{opacity:1}100%{opacity:0;bottom:.06em}}
+@keyframes inDot{0%{transform:scale(0)}60%{transform:scale(1.45,.7)}100%{transform:scale(1)}}
+html:not(.seen) .hero-copy > :nth-child(1){animation-delay:2.05s}
+html:not(.seen) .hero-copy > :nth-child(2){animation-delay:2.15s}
+html:not(.seen) .hero-copy > :nth-child(3){animation-delay:2.3s}
+html:not(.seen) .hero-copy > :nth-child(4){animation-delay:2.4s}
+html:not(.seen) .hero-copy > :nth-child(5){animation-delay:2.5s}
+html:not(.seen) .stack .frame:nth-child(1){animation-delay:2.25s,3.4s}
+html:not(.seen) .stack .frame:nth-child(2){animation-delay:2.1s,-1s}
+html:not(.seen) .stack .frame:nth-child(3){animation-delay:2.35s,3.5s}
+html:not(.seen) .sticker{animation-delay:2.8s,3.7s}
+
+/* 01 · Hero: 3 HP 3D */
+.stack{transform-style:preserve-3d}
+.stack .frame{border:7px solid transparent;border-radius:32px;background:linear-gradient(150deg,#4A1A30 0%,#1A050D 60%) border-box;box-shadow:0 34px 60px -28px rgba(120,10,50,.6),0 0 0 1.5px rgba(255,255,255,.12)}
+.stack .frame .fv{border-radius:25px}
+.stack .frame::before{inset:auto;left:50%;top:5px;width:30%;height:7px;margin-left:-15%;border:0;border-radius:6px;background:#1A050D;z-index:6}
+.stack .frame .f-top{margin-top:8px}
+
+/* 02 · Statistik: kartu jelly */
+.stat-card{background:none;color:var(--ink);box-shadow:none;padding:0;overflow:visible;gap:18px;border-radius:0}
+.stat-card::before{display:none}
+.stat{display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(150px,15vw,196px);padding:clamp(18px,2vw,24px);border-radius:32px;background:linear-gradient(160deg,#FFFFFF 0%,var(--jelly,#FFE3EC) 100%);border:1px solid #F7D5DF;box-shadow:0 24px 40px -24px rgba(120,10,50,.45),inset 0 -8px 0 rgba(227,18,90,.1),inset 0 2px 0 #fff;transform-origin:50% 100%;transition:opacity .45s ease,filter .45s ease}
+.stat:nth-child(2){--jelly:#EFE6FF}.stat:nth-child(3){--jelly:#FFF1C7}.stat:nth-child(4){--jelly:#FFE1D3}.stat:nth-child(5){--jelly:#DDF4E7}
+.stat + .stat::before{display:none}
+.stat .num{color:var(--ink);font-size:clamp(34px,3.7vw,54px)}
+.stat .num small{color:var(--glaze)}
+.stat .lbl{color:var(--muted);margin-top:8px}
+.stat-note{color:var(--muted);border-top:1px solid var(--line)}
+html.k3d .stat:not(.lit){opacity:.5;filter:saturate(.35)}
+.stat.boing{animation:jelly .62s cubic-bezier(.3,1.5,.5,1)}
+.stat.boing .num{animation:none}
+@keyframes jelly{0%{transform:none}30%{transform:scale(1.06,.86)}60%{transform:scale(.97,1.05)}100%{transform:none}}
+.stat .bt{position:absolute;left:14px;top:-14px;font:800 17px var(--f-display);color:var(--glaze);transform:rotate(-10deg);pointer-events:none;animation:btPop .9s ease both}
+@keyframes btPop{0%{opacity:0;transform:rotate(-10deg) scale(.4)}25%{opacity:1;transform:rotate(-10deg) scale(1.1)}75%{opacity:1}100%{opacity:0;transform:rotate(-10deg) translateY(-10px)}}
+.stat .sp{position:absolute;left:50%;top:0;width:9px;height:11px;margin-left:-4px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--glaze-2);pointer-events:none;animation:spl .62s cubic-bezier(.2,.7,.4,1) both}
+@keyframes spl{from{opacity:1;transform:translate(0,0) scale(1)}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.4)}}
+@media (max-width:760px){.stat{min-height:118px;border-radius:24px;padding:16px}.stat .lbl{font-size:12px}.in-c{font-size:clamp(84px,24vw,240px)}}
+
+/* 03 · Kategori: panggung putar */
+.stage{position:relative;display:none;height:clamp(250px,27vw,350px);margin:-8px 0 14px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+html.k3d .stage{display:block}
+.stage.drag{cursor:grabbing}
+.stage::before{content:"";position:absolute;left:10%;right:10%;top:38%;height:54%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,156,196,.42),rgba(255,156,196,0));pointer-events:none}
+.stage::after{content:"";position:absolute;left:16%;right:16%;top:46%;height:40%;border-radius:50%;border:2px dashed color-mix(in srgb,var(--glaze) 30%,transparent);pointer-events:none}
+.stage .pl{position:absolute;left:0;top:0;z-index:2;padding:5px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font:700 13px var(--f-body);white-space:nowrap;pointer-events:none;transition:background-color .2s ease,color .2s ease,border-color .2s ease;will-change:transform}
+.stage .pl.on{background:var(--glaze);border-color:var(--glaze);color:var(--on-glaze)}
+.stage .hint{position:absolute;left:50%;bottom:0;transform:translateX(-50%);font:500 11.5px var(--f-mono);letter-spacing:.08em;color:var(--muted);white-space:nowrap}
+
+/* 04 · Portofolio: kartu lain redup waktu satu di-hover */
+@media (hover:hover) and (pointer:fine){
+.work-grid:has(.work:hover) .work:not(:hover) .frame{opacity:.62;filter:saturate(.75);transition:opacity .3s ease,filter .3s ease,transform .45s cubic-bezier(.2,.8,.2,1.2)}
+.work .frame{transition:opacity .3s ease,filter .3s ease,transform .45s cubic-bezier(.2,.8,.2,1.2),box-shadow .35s ease}
+}
+
+/* 05 · Brand: pita 3D */
+.ribbon{position:relative;height:clamp(300px,34vw,430px);margin-top:clamp(0px,1vw,16px);overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.ribbon.drag{cursor:grabbing}
+.ribbon::before,.ribbon::after{content:"";position:absolute;left:3%;right:3%;border-radius:50%;border:clamp(16px,2.2vw,28px) solid rgba(255,255,255,.13);pointer-events:none}
+.ribbon::before{top:9%;height:44%}
+.ribbon::after{top:45%;height:44%;border-color:rgba(255,226,122,.16)}
+.rb-list{list-style:none;margin:0;padding:0}
+.rb-item{position:absolute;left:0;top:0;display:flex;align-items:center;white-space:nowrap;font-family:var(--f-display);font-weight:800;font-size:clamp(26px,3.2vw,46px);line-height:1;letter-spacing:-.04em;color:var(--on-glaze);font-variation-settings:"wdth" 85;will-change:transform,opacity}
+.rb-item.it{font-family:var(--f-serif);font-weight:400;font-style:italic;letter-spacing:-.02em}
+.rb-item .logo{height:clamp(30px,3.2vw,46px)}
+.rb-item:hover .logo{background:var(--butter)}
+.ribbon.static{height:auto;overflow:visible;cursor:auto;padding:10px 0 20px}
+.ribbon.static::before,.ribbon.static::after{display:none}
+.ribbon.static .rb-list{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 34px;padding:0 20px}
+.ribbon.static .rb-item{position:static}
+.rb-hint{text-align:center;font:500 11.5px var(--f-mono);letter-spacing:.08em;color:color-mix(in srgb,var(--on-glaze) 70%,transparent);margin:6px 0 0}
+
+/* 06 · Proses: jalur berliku */
+@media (min-width:821px){
+.timeline{padding-top:60px;row-gap:0;align-items:start}
+.timeline::before,.timeline::after{display:none}
+.timeline li:nth-child(even){transform:translateY(clamp(80px,9vw,120px))}
+.timeline{padding-bottom:clamp(80px,9vw,120px)}
+}
+.proc-path{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;z-index:0}
+.proc-path .bg{fill:none;stroke:color-mix(in srgb,var(--glaze) 22%,transparent);stroke-width:5;stroke-linecap:round;stroke-dasharray:2 12}
+.proc-path .fg{fill:none;stroke:var(--glaze);stroke-width:5;stroke-linecap:round;filter:drop-shadow(0 0 6px var(--glaze-2))}
+.timeline li{z-index:1}
+.timeline li::before{z-index:2}
+.timeline li.done::before{background:var(--glaze);transform:scale(1.15)}
+.timeline li.done::after{content:"";position:absolute;top:-31px;left:7px;width:10px;height:5px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(-45deg);z-index:3}
+.timeline li p{transition:opacity .3s ease}
+.timeline li.active h3{color:var(--glaze)}
+html.k3d .timeline li:not(.active):not(.done) p{opacity:.55}
+@media (max-width:820px){.timeline li.done::after{top:9px;left:-37px}}
+
+/* 07 · Kontak: kotak hadiah + footer plum */
+.contact .wrap.block{position:relative}
+.gift-spot{position:absolute;right:max(clamp(16px,4vw,40px),env(safe-area-inset-right,0px));top:clamp(60px,8vw,110px);width:clamp(220px,26vw,340px);height:clamp(220px,26vw,340px);pointer-events:none;display:none}
+html.k3d .gift-spot{display:block}
+@media (max-width:900px){.gift-spot{position:relative;right:auto;top:auto;width:200px;height:170px;margin:26px auto 0}}
+.foot{background:#24060F;color:#F3D5DF;border-top:0}
+.foot .wrap{color:#E5B6C5}
+.foot-quote{border-bottom-color:rgba(255,241,245,.16)}
+.foot-quote blockquote{color:#FFF1F5}
+.foot-quote figcaption{color:#FF8DB8}
+.socials a{border-color:rgba(255,241,245,.22);color:#FFF1F5}
+.foot-mark i{background:#FF5FA2}
+
+@media (prefers-reduced-motion:reduce){
+.intro{display:none}
+html.k3d .stat:not(.lit){opacity:1;filter:none}
+.stage,.gift-spot{display:none!important}
+}
 </style>
 </head>
 <body>
-<div class="intro" aria-hidden="true"><span>vero<i>.</i></span><b>UGC · beauty · Indonesia</b></div>
+<div class="intro" aria-hidden="true"><span class="in-c">vero<span class="in-d"><span class="in-dot"></span><span class="in-pip"><svg viewBox="0 0 34 104" aria-hidden="true"><rect x="5" y="0" width="24" height="34" rx="12" fill="#FF5FA2"/><rect x="3" y="30" width="28" height="9" rx="3" fill="#E7B547"/><path d="M8 39H26V80L19 101H15L8 80Z" fill="rgba(255,241,245,.22)" stroke="rgba(255,241,245,.75)" stroke-width="1.5"/><path d="M11 62H23V80L18 96H16L11 80Z" fill="#FF5FA2" opacity=".8"/></svg></span><span class="in-drop"></span></span></span><b>UGC · beauty · Indonesia</b><span class="in-skip" data-i18n="in.skip">klik di mana aja buat skip</span></div>
+<script>(function(){var el=document.querySelector(".intro"),de=document.documentElement;if(!el||de.classList.contains("seen")||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){window.__introEnd=0;return}window.__introStart=performance.now();window.__introEnd=window.__introStart+2500;function skip(){if(el.classList.contains("skip"))return;el.classList.add("skip");window.__introEnd=performance.now()+380}el.addEventListener("click",skip);addEventListener("keydown",function k(e){if(e.key==="Escape"||e.key===" "||e.key==="Enter"){skip();removeEventListener("keydown",k)}});el.addEventListener("animationend",function(e){if(e.target===el&&e.animationName==="introOut")el.style.display="none"})})();</script>
 <header class="top">
 <div class="wrap">
 <a class="wordmark" href="#top" aria-label="Vero, UGC creator"><b>vero<i>.</i></b><span>UGC creator</span></a>
@@ -585,10 +701,10 @@ html.k3d .foot-mark i{opacity:0}
 <div class="stat-card">
 <div class="stat"><div class="num">9.5K</div><div class="lbl" data-i18n="stats.followers">Followers TikTok</div></div>
 <div class="stat"><div class="num">1.3M<small>+</small></div><div class="lbl" data-i18n="stats.likes">Total likes akun</div></div>
-<div class="stat"><div class="num">22K</div><div class="lbl" data-i18n="stats.views">Views · 90 hari terakhir</div></div>
-<div class="stat"><div class="num">3.2%</div><div class="lbl" data-i18n="stats.er">Engagement rate · 90 hari</div></div>
+<div class="stat"><div class="num">13.1K</div><div class="lbl" data-i18n="stats.views">Views · 90 hari terakhir</div></div>
+<div class="stat"><div class="num">3.8%</div><div class="lbl" data-i18n="stats.er">Engagement rate · 90 hari</div></div>
 <div class="stat"><div class="num">21</div><div class="lbl" data-i18n="stats.brands">Brand dalam 3 bulan terakhir</div></div>
-<p class="stat-note" data-i18n="stats.note">Data TikTok @kertonisme dari Metricool, 21 Agustus – 18 November 2026.</p>
+<p class="stat-note" data-i18n="stats.note">Data TikTok @kertonisme dari Metricool, 13 September – 11 Desember 2026.</p>
 </div>
 </div>
 </section>
@@ -616,6 +732,7 @@ html.k3d .foot-mark i{opacity:0}
 <h2 id="work-title" data-i18n-html="work.title">Konten yang sudah <em>tayang</em></h2>
 <p class="sub" data-i18n="work.sub">Video diputar otomatis tanpa suara. Ketuk videonya untuk menyalakan suara.</p>
 </div>
+<div class="stage" id="stage" aria-hidden="true"></div>
 <div class="filters" id="filters" role="group" aria-label="Filter"></div>
 <div class="work-grid" id="work-grid"></div>
 </div>
@@ -627,18 +744,8 @@ html.k3d .foot-mark i{opacity:0}
 <h2 id="brands-title" data-i18n-html="brands.title">Brand yang pernah aku <em>buatkan konten</em></h2>
 </div>
 </div>
-<div class="marquee">
-<div class="track">
-<ul><li class="has-logo"><span class="logo logo-kerastase" role="img" aria-label="Kérastase"></span></li><li class="has-logo"><span class="logo logo-pantene" role="img" aria-label="Pantene"></span></li><li class="has-logo"><span class="logo logo-makeover" role="img" aria-label="Make Over"></span></li><li class="has-logo"><span class="logo logo-loreal" role="img" aria-label="L&#39;Oréal Professionnel"></span></li><li>Aurevon</li><li class="has-logo"><span class="logo logo-boj" role="img" aria-label="Beauty of Joseon"></span></li><li class="has-logo"><span class="logo logo-medicube" role="img" aria-label="Medicube"></span></li><li class="has-logo"><span class="logo logo-vaseline" role="img" aria-label="Vaseline"></span></li><li class="has-logo"><span class="logo logo-tsubaki" role="img" aria-label="Tsubaki"></span></li><li class="has-logo"><span class="logo logo-hcs" role="img" aria-label="Her Crown Story"></span></li><li>EasyDew</li><li class="has-logo"><span class="logo logo-kundal" role="img" aria-label="Kundal"></span></li><li class="has-logo"><span class="logo logo-aice" role="img" aria-label="Aice"></span></li><li class="has-logo"><span class="logo logo-mine" role="img" aria-label="mine. Perfumery"></span></li></ul>
-<ul aria-hidden="true"><li class="has-logo"><span class="logo logo-kerastase" role="img" aria-label="Kérastase"></span></li><li class="has-logo"><span class="logo logo-pantene" role="img" aria-label="Pantene"></span></li><li class="has-logo"><span class="logo logo-makeover" role="img" aria-label="Make Over"></span></li><li class="has-logo"><span class="logo logo-loreal" role="img" aria-label="L&#39;Oréal Professionnel"></span></li><li>Aurevon</li><li class="has-logo"><span class="logo logo-boj" role="img" aria-label="Beauty of Joseon"></span></li><li class="has-logo"><span class="logo logo-medicube" role="img" aria-label="Medicube"></span></li><li class="has-logo"><span class="logo logo-vaseline" role="img" aria-label="Vaseline"></span></li><li class="has-logo"><span class="logo logo-tsubaki" role="img" aria-label="Tsubaki"></span></li><li class="has-logo"><span class="logo logo-hcs" role="img" aria-label="Her Crown Story"></span></li><li>EasyDew</li><li class="has-logo"><span class="logo logo-kundal" role="img" aria-label="Kundal"></span></li><li class="has-logo"><span class="logo logo-aice" role="img" aria-label="Aice"></span></li><li class="has-logo"><span class="logo logo-mine" role="img" aria-label="mine. Perfumery"></span></li></ul>
-</div>
-</div>
-<div class="marquee rev">
-<div class="track">
-<ul><li class="has-logo"><span class="logo logo-cbd" role="img" aria-label="CBD Professional"></span></li><li class="has-logo"><span class="logo logo-anua" role="img" aria-label="Anua"></span></li><li class="has-logo"><span class="logo logo-mlt" role="img" aria-label="Milittle Things"></span></li><li>Aurevante</li><li class="has-logo"><span class="logo logo-facetology" role="img" aria-label="Facetology"></span></li><li class="has-logo"><span class="logo logo-dermaangel" role="img" aria-label="Derma Angel"></span></li><li class="has-logo"><span class="logo logo-h2o" role="img" aria-label="H2O Prime"></span></li><li>The Aesthetics</li><li class="has-logo"><span class="logo logo-becoming" role="img" aria-label="Becoming"></span></li><li>Ellips</li><li>Satto</li><li class="has-logo"><span class="logo logo-marsh" role="img" aria-label="MarshWillow"></span></li><li class="has-logo"><span class="logo logo-vitmaker" role="img" aria-label="Vitmaker"></span></li><li>AM to PM</li><li class="has-logo"><span class="logo logo-ffy" role="img" aria-label="Finally Found You!"></span></li><li>Dodam</li></ul>
-<ul aria-hidden="true"><li class="has-logo"><span class="logo logo-cbd" role="img" aria-label="CBD Professional"></span></li><li class="has-logo"><span class="logo logo-anua" role="img" aria-label="Anua"></span></li><li class="has-logo"><span class="logo logo-mlt" role="img" aria-label="Milittle Things"></span></li><li>Aurevante</li><li class="has-logo"><span class="logo logo-facetology" role="img" aria-label="Facetology"></span></li><li class="has-logo"><span class="logo logo-dermaangel" role="img" aria-label="Derma Angel"></span></li><li class="has-logo"><span class="logo logo-h2o" role="img" aria-label="H2O Prime"></span></li><li>The Aesthetics</li><li class="has-logo"><span class="logo logo-becoming" role="img" aria-label="Becoming"></span></li><li>Ellips</li><li>Satto</li><li class="has-logo"><span class="logo logo-marsh" role="img" aria-label="MarshWillow"></span></li><li class="has-logo"><span class="logo logo-vitmaker" role="img" aria-label="Vitmaker"></span></li><li>AM to PM</li><li class="has-logo"><span class="logo logo-ffy" role="img" aria-label="Finally Found You!"></span></li><li>Dodam</li></ul>
-</div>
-</div>
+<div class="ribbon" id="ribbon"><ul class="rb-list" aria-label="Daftar brand"><li class="rb-item has-logo" data-row="0"><span class="logo logo-kerastase" role="img" aria-label="Kérastase"></span></li><li class="rb-item has-logo" data-row="0"><span class="logo logo-pantene" role="img" aria-label="Pantene"></span></li><li class="rb-item has-logo" data-row="0"><span class="logo logo-makeover" role="img" aria-label="Make Over"></span></li><li class="rb-item has-logo" data-row="0"><span class="logo logo-loreal" role="img" aria-label="L&#39;Oréal Professionnel"></span></li><li class="rb-item" data-row="0">Aurevon</li><li class="rb-item has-logo" data-row="0"><span class="logo logo-boj" role="img" aria-label="Beauty of Joseon"></span></li><li class="rb-item has-logo" data-row="0"><span class="logo logo-medicube" role="img" aria-label="Medicube"></span></li><li class="rb-item has-logo" data-row="0"><span class="logo logo-vaseline" role="img" aria-label="Vaseline"></span></li><li class="rb-item has-logo" data-row="0"><span class="logo logo-tsubaki" role="img" aria-label="Tsubaki"></span></li><li class="rb-item has-logo" data-row="0"><span class="logo logo-hcs" role="img" aria-label="Her Crown Story"></span></li><li class="rb-item it" data-row="0">EasyDew</li><li class="rb-item has-logo" data-row="0"><span class="logo logo-kundal" role="img" aria-label="Kundal"></span></li><li class="rb-item has-logo" data-row="0"><span class="logo logo-aice" role="img" aria-label="Aice"></span></li><li class="rb-item has-logo" data-row="0"><span class="logo logo-mine" role="img" aria-label="mine. Perfumery"></span></li><li class="rb-item has-logo" data-row="1"><span class="logo logo-cbd" role="img" aria-label="CBD Professional"></span></li><li class="rb-item has-logo" data-row="1"><span class="logo logo-anua" role="img" aria-label="Anua"></span></li><li class="rb-item has-logo" data-row="1"><span class="logo logo-mlt" role="img" aria-label="Milittle Things"></span></li><li class="rb-item" data-row="1">Aurevante</li><li class="rb-item has-logo" data-row="1"><span class="logo logo-facetology" role="img" aria-label="Facetology"></span></li><li class="rb-item has-logo" data-row="1"><span class="logo logo-dermaangel" role="img" aria-label="Derma Angel"></span></li><li class="rb-item has-logo" data-row="1"><span class="logo logo-h2o" role="img" aria-label="H2O Prime"></span></li><li class="rb-item it" data-row="1">The Aesthetics</li><li class="rb-item has-logo" data-row="1"><span class="logo logo-becoming" role="img" aria-label="Becoming"></span></li><li class="rb-item" data-row="1">Ellips</li><li class="rb-item it" data-row="1">Satto</li><li class="rb-item has-logo" data-row="1"><span class="logo logo-marsh" role="img" aria-label="MarshWillow"></span></li><li class="rb-item has-logo" data-row="1"><span class="logo logo-vitmaker" role="img" aria-label="Vitmaker"></span></li><li class="rb-item" data-row="1">AM to PM</li><li class="rb-item has-logo" data-row="1"><span class="logo logo-ffy" role="img" aria-label="Finally Found You!"></span></li><li class="rb-item it" data-row="1">Dodam</li></ul></div>
+<p class="rb-hint" aria-hidden="true" data-i18n="rb.hint">geser buat muter ↔</p>
 <div class="pad-b"></div>
 </section>
 <section id="services" class="aura" aria-labelledby="services-title">
@@ -729,6 +836,7 @@ html.k3d .foot-mark i{opacity:0}
 <span class="lc"><span class="lc-label">Threads</span><span class="lc-handle">@novita_vero</span></span><span class="arrow" aria-hidden="true">↗</span>
 </a>
 </div>
+<div class="gift-spot" aria-hidden="true"></div>
 <div class="email-row" id="email-row" hidden>
 <span class="eyebrow">Email</span>
 <span class="addr" id="email-addr"></span>
@@ -768,7 +876,7 @@ id: {
 "hero.note":"Hook asli dari video brand",
 "stats.followers":"Followers TikTok","stats.likes":"Total likes akun","stats.views":"Views · 90 hari terakhir",
 "stats.er":"Engagement rate · 90 hari","stats.brands":"Brand dalam 3 bulan terakhir",
-"stats.note":"Data TikTok @kertonisme dari Metricool, 21 Agustus – 18 November 2026.",
+"stats.note":"Data TikTok @kertonisme dari Metricool, 13 September – 11 Desember 2026.",
 "about.eyebrow":"Tentang aku","about.title":"Halo, aku <em>Vero.</em>",
 "about.body1":"Aku Vero, UGC creator dari Indonesia. Videoku menjawab hal yang ingin diketahui calon pembeli: enak dipakai atau nggak, hasilnya kelihatan atau nggak, dan cocok buat siapa.",
 "p1.t":"Review dari masalah nyata","p1.d":"Kulitku acne-prone dan rambutku sering dicatok. Aku tahu rasanya mencari produk yang benar-benar berhasil.",
@@ -800,7 +908,8 @@ id: {
 "contact.sub":"Kirim DM berisi nama brand, produk, dan jumlah video yang kamu butuhkan. Aku balas dengan rate card dan ide konsep.",
 "contact.ig":"DM Instagram","contact.tt":"TikTok utama","contact.tt2":"TikTok review beauty",
 "contact.copy":"Salin","contact.copied":"Tersalin",
-"foot.copy":"© 2026 Vero · Indonesia. Hak cipta dilindungi."
+"foot.copy":"© 2026 Vero · Indonesia. Hak cipta dilindungi.",
+"rb.hint":"geser buat muter ↔","in.skip":"klik di mana aja buat skip"
 },
 en: {
 "nav.work":"Work","nav.services":"Services","nav.contact":"Contact","cta.collab":"Work with me",
@@ -813,7 +922,7 @@ en: {
 "hero.note":"Real hooks from brand videos",
 "stats.followers":"TikTok followers","stats.likes":"Total account likes","stats.views":"Views · last 90 days",
 "stats.er":"Engagement rate · 90 days","stats.brands":"Brands in the last 3 months",
-"stats.note":"TikTok @kertonisme data from Metricool, 21 August – 18 November 2026.",
+"stats.note":"TikTok @kertonisme data from Metricool, 13 September – 11 December 2026.",
 "about.eyebrow":"About","about.title":"Hi, I'm <em>Vero.</em>",
 "about.body1":"I'm Vero, a UGC creator based in Indonesia. My videos answer what a shopper wants to know: does it feel good to use, do the results show, and who is it for.",
 "p1.t":"Reviews from real problems","p1.d":"I have acne-prone skin and heat-styled hair, so I know what it's like to look for products that actually work.",
@@ -845,7 +954,8 @@ en: {
 "contact.sub":"Send a DM with your brand name, the product and how many videos you need. I'll reply with my rate card and a concept idea.",
 "contact.ig":"Instagram DM","contact.tt":"Main TikTok","contact.tt2":"Beauty review TikTok",
 "contact.copy":"Copy","contact.copied":"Copied",
-"foot.copy":"© 2026 Vero · Indonesia. All rights reserved."
+"foot.copy":"© 2026 Vero · Indonesia. All rights reserved.",
+"rb.hint":"drag to spin ↔","in.skip":"click anywhere to skip"
 }
 };
 var BASE = "https://www.tiktok.com/@kertonisme/video/";
@@ -1049,17 +1159,6 @@ if (hero && glow && window.matchMedia && matchMedia("(pointer:fine)").matches &&
 (function(){
 var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 var fine = window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches;
-// statistik di preview ikut index.html (yang di-update otomatis tiap hari)
-try {
-  fetch("index.html", {cache: "no-store"}).then(function(r){ return r.ok ? r.text() : ""; }).then(function(h){
-    if (!h) return;
-    var d = new DOMParser().parseFromString(h, "text/html");
-    var src = d.querySelectorAll(".stat .num"), dst = document.querySelectorAll(".stat .num");
-    if (src.length && src.length === dst.length) for (var i = 0; i < src.length; i++) if (dst[i].innerHTML !== src[i].innerHTML) dst[i].innerHTML = src[i].innerHTML;
-    var sn = d.querySelector(".stat-note"), dn = document.querySelector(".stat-note");
-    if (sn && dn && document.documentElement.lang === "id") dn.textContent = sn.textContent;
-  }).catch(function(){});
-} catch(e) {}
 // HP di hero miring ikut cursor
 var hero = document.querySelector(".hero"), stack = document.querySelector(".hero .stack");
 if (hero && stack && fine && !reduce) {
@@ -1081,17 +1180,6 @@ if (grid && fine && !reduce) {
     var f = e.target.closest && e.target.closest(".work .frame");
     if (f && !f.contains(e.relatedTarget)) { f.style.removeProperty("--ry"); f.style.removeProperty("--rx"); }
   });
-}
-// alur kerja: garis progress + titik ikut scroll
-var tl = document.querySelector(".timeline");
-if (tl) {
-  var lis = tl.querySelectorAll("li");
-  var upd = function(){
-    var r = tl.getBoundingClientRect(), p = Math.max(0, Math.min(1, (innerHeight * .78 - r.top) / (innerHeight * .5)));
-    tl.style.setProperty("--p", p.toFixed(3));
-    for (var i = 0; i < lis.length; i++) lis[i].classList.toggle("done", p >= (i + .35) / lis.length);
-  };
-  addEventListener("scroll", upd, {passive: true}); addEventListener("resize", upd); upd();
 }
 // ---------- detail playful ----------
 // stiker di hero bisa digeser
@@ -1193,7 +1281,135 @@ function startDoodles(){
 if (document.readyState === "complete") setTimeout(startDoodles, 2600); else addEventListener("load", function(){ setTimeout(startDoodles, 2600); });
 })();
 </script>
-<script type="module" src="kerto3d.js"></script>
+<script>
+// Storyboard 3D: pita brand (05), jalur alur kerja (06), cadangan kartu statistik (02)
+(function(){
+var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+var fine = window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches;
+function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+
+// ---------- 05 · pita 3D logo brand ----------
+var rb = document.getElementById("ribbon");
+if (rb) {
+  var items = Array.prototype.slice.call(rb.querySelectorAll(".rb-item"));
+  if (reduce || !items.length || !("requestAnimationFrame" in window)) rb.classList.add("static");
+  else {
+    var rows = [[], []]; items.forEach(function(it){ rows[it.getAttribute("data-row") === "1" ? 1 : 0].push(it); });
+    var base = [0.12, -0.1], vel = [0.12, -0.1], ang = [0, Math.PI / 7], geo = [], Wd = 0, Ht = 0, drag = null, hover = false, on = false, prev = 0, raf = 0;
+    var layout = function(){
+      Wd = rb.clientWidth; Ht = rb.clientHeight;
+      geo = rows.map(function(row, k){
+        var ws = row.map(function(it){ return it.offsetWidth; }), gap = clamp(Wd * 0.05, 34, 70), tot = 0, cum = [];
+        ws.forEach(function(w){ cum.push(tot + w / 2); tot += w + gap; });
+        var rx = Math.max(Wd * 0.48, tot / (2 * Math.PI)), hs = row.map(function(it){ return it.offsetHeight; });
+        return { rx: rx, ry: Ht * 0.11, cy: Ht * (k ? 0.67 : 0.31), cum: cum, tot: tot, ws: ws, hs: hs };
+      });
+    };
+    var place = function(){
+      var frontY = 0, frontH = 40;
+      rows.forEach(function(row, k){
+        var g = geo[k]; if (!g) return;
+        row.forEach(function(it, i){
+          var a = ang[k] + (g.cum[i] / g.tot) * Math.PI * 2, d = Math.cos(a), dn = (d + 1) / 2;
+          var sc = 0.55 + 0.45 * dn, x = Wd / 2 + Math.sin(a) * g.rx, y = g.cy + d * g.ry;
+          it.style.transform = "translate(" + (x - g.ws[i] / 2).toFixed(1) + "px," + (y - g.hs[i] / 2).toFixed(1) + "px) scale(" + sc.toFixed(3) + ")";
+          it.style.opacity = Math.pow(clamp((d + 0.12) / 1.12, 0, 1), 1.3).toFixed(3);
+          it.style.visibility = d < -0.12 ? "hidden" : "";
+          it.style.zIndex = Math.round(dn * 100);
+          if (k === 0 && d > 0.97) { frontY = y - g.hs[i] / 2 * sc; frontH = g.hs[i]; }
+        });
+      });
+      var g0 = geo[0];
+      window.__rb = { fx: Wd / 2, fy: frontY || (g0 ? g0.cy + g0.ry - 20 : 60), h: frontH, v: vel[0] };
+    };
+    var tick = function(now){
+      raf = 0; if (!on) return;
+      var dt = Math.min(0.05, Math.max(0, (now - prev) / 1000)); prev = now;
+      if (!drag) for (var k = 0; k < 2; k++) { var tgt = hover ? 0 : base[k]; vel[k] += (tgt - vel[k]) * Math.min(1, dt * 2.2); ang[k] += vel[k] * dt; }
+      place(); raf = requestAnimationFrame(tick);
+    };
+    var start = function(){ if (!raf) { prev = performance.now(); raf = requestAnimationFrame(tick); } };
+    layout(); place();
+    if ("IntersectionObserver" in window) new IntersectionObserver(function(es){ on = es[0].isIntersecting; if (on) start(); }, {rootMargin: "80px"}).observe(rb);
+    else { on = true; start(); }
+    var rt; addEventListener("resize", function(){ clearTimeout(rt); rt = setTimeout(function(){ layout(); place(); }, 120); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ layout(); place(); });
+    rb.addEventListener("pointerdown", function(e){
+      drag = { x: e.clientX, t: performance.now(), a0: ang[0], a1: ang[1], moved: false, lx: e.clientX, lt: performance.now() };
+      try { rb.setPointerCapture(e.pointerId); } catch(_) {}
+    });
+    rb.addEventListener("pointermove", function(e){
+      if (!drag) return;
+      var dx = e.clientX - drag.x; if (Math.abs(dx) > 5) { drag.moved = true; rb.classList.add("drag"); }
+      var now = performance.now(), ddx = e.clientX - drag.lx, dtt = Math.max(0.008, (now - drag.lt) / 1000);
+      ang[0] = drag.a0 + dx / geo[0].rx; ang[1] = drag.a1 + dx / geo[1].rx;
+      vel[0] = vel[0] * 0.5 + (ddx / geo[0].rx / dtt) * 0.5; vel[1] = vel[1] * 0.5 + (ddx / geo[1].rx / dtt) * 0.5;
+      drag.lx = e.clientX; drag.lt = now; start();
+    });
+    var end = function(){ if (!drag) return; drag = null; rb.classList.remove("drag"); vel[0] = clamp(vel[0], -4, 4); vel[1] = clamp(vel[1], -4, 4); };
+    rb.addEventListener("pointerup", end); rb.addEventListener("pointercancel", end);
+    if (fine) items.forEach(function(it){ it.addEventListener("pointerenter", function(){ hover = true; }); it.addEventListener("pointerleave", function(){ hover = false; }); });
+  }
+}
+
+// ---------- 06 · jalur berliku alur kerja ----------
+var tl = document.querySelector(".timeline");
+if (tl) {
+  var lis = tl.querySelectorAll("li"), NS = "http://www.w3.org/2000/svg";
+  var svg = document.createElementNS(NS, "svg"); svg.setAttribute("class", "proc-path"); svg.setAttribute("aria-hidden", "true");
+  var pb = document.createElementNS(NS, "path"); pb.setAttribute("class", "bg");
+  var pf = document.createElementNS(NS, "path"); pf.setAttribute("class", "fg");
+  svg.appendChild(pb); svg.appendChild(pf); tl.insertBefore(svg, tl.firstChild);
+  var len = 0, pts = [], vertical = false;
+  var geom = function(){
+    vertical = innerWidth <= 820;
+    var tr = tl.getBoundingClientRect();
+    pts = Array.prototype.map.call(lis, function(li){
+      var r = li.getBoundingClientRect();
+      return vertical ? [r.left - tr.left - 32, r.top - tr.top + 14] : [r.left - tr.left + 12, r.top - tr.top - 26];
+    });
+    svg.style.display = vertical ? "none" : "";
+    if (!vertical && pts.length) {
+      svg.setAttribute("width", tr.width); svg.setAttribute("height", tr.height);
+      var d = "M" + pts[0][0].toFixed(1) + " " + pts[0][1].toFixed(1);
+      for (var i = 1; i < pts.length; i++) { var a = pts[i - 1], b = pts[i], mx = (a[0] + b[0]) / 2; d += " C" + mx.toFixed(1) + " " + a[1].toFixed(1) + "," + mx.toFixed(1) + " " + b[1].toFixed(1) + "," + b[0].toFixed(1) + " " + b[1].toFixed(1); }
+      pb.setAttribute("d", d); pf.setAttribute("d", d);
+      len = pf.getTotalLength(); pf.style.strokeDasharray = len.toFixed(1); pf.style.strokeDashoffset = len.toFixed(1);
+    }
+    upd();
+  };
+  var upd = function(){
+    var r = tl.getBoundingClientRect(), n = lis.length;
+    var p = clamp((innerHeight * 0.72 - r.top) / Math.max(1, r.height * 0.85), 0, 1);
+    tl.style.setProperty("--p", p.toFixed(3));
+    var act = clamp(Math.round(p * (n - 1)), 0, n - 1);
+    for (var i = 0; i < n; i++) { lis[i].classList.toggle("done", p >= i / (n - 1) - 0.001 && p > 0.02); lis[i].classList.toggle("active", i === act); }
+    var pt = null;
+    if (!vertical && len) {
+      pf.style.strokeDashoffset = (len * (1 - p)).toFixed(1);
+      var q = pf.getPointAtLength(len * p); pt = { x: q.x + r.left, y: q.y + r.top };
+    }
+    window.__proc = { p: p, active: act, vertical: vertical, vis: r.bottom > 0 && r.top < innerHeight, pt: pt,
+      dots: pts.map(function(a){ return { x: a[0] + r.left, y: a[1] + r.top }; }) };
+  };
+  addEventListener("scroll", upd, {passive: true});
+  var gt; addEventListener("resize", function(){ clearTimeout(gt); gt = setTimeout(geom, 120); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(geom);
+  geom(); setTimeout(geom, 1500);
+}
+
+// ---------- 02 · cadangan: kartu statistik nyala sendiri kalau Kerto belum mendarat ----------
+var sc = document.querySelector(".stat-card");
+if (sc && "IntersectionObserver" in window) {
+  var so = new IntersectionObserver(function(es){
+    if (!es[0].isIntersecting) return; so.disconnect();
+    setTimeout(function(){ Array.prototype.forEach.call(sc.querySelectorAll(".stat"), function(s){ s.classList.add("lit"); }); }, 5200);
+  }, {threshold: 0.5});
+  so.observe(sc);
+}
+})();
+</script>
+<script type="module" src="kerto3d-sb.js"></script>
 <style>
 .frame.has-video.needs-tap .play{display:grid}
 .work .frame .tp{display:none}
