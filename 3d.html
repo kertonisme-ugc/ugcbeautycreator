@@ -10,7 +10,7 @@
 <script>document.documentElement.classList.add("js");try{if(sessionStorage.getItem("vero-intro"))document.documentElement.classList.add("seen");else sessionStorage.setItem("vero-intro","1")}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&family=Figtree:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wdth,wght@75..125,300..700&family=Caveat+Brush&family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&display=swap">
 <style>
 :root{
 --bg:#FFF4EF;
@@ -43,10 +43,10 @@
 --hr-1:#FFD98A; --hr-2:#C97A1C;
 --sk-1:#D8CCFF; --sk-2:#6D8CE8;
 --lf-1:#FFB48F; --lf-2:#5FA67E;
---f-display:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;
---f-serif:"Instrument Serif","Bodoni 72",Didot,Georgia,serif;
---f-body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
---f-mono:"DM Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+--f-display:"Fredoka","Arial Rounded MT Bold",system-ui,sans-serif;
+--f-serif:"Caveat Brush","Segoe Print","Bradley Hand",cursive;
+--f-body:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+--f-mono:"Plus Jakarta Sans",system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){
 :root:not([data-theme="light"]){
@@ -94,7 +94,7 @@ section{scroll-margin-top:90px}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-mono);font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--glaze);margin:0}
 .eyebrow::before{content:"✦";font-size:13px;letter-spacing:0;animation:twinkle 2.6s ease-in-out infinite}
 h1,h2,h3{margin:0;color:var(--ink)}
-h1,h2{font-family:var(--f-display);font-weight:800;letter-spacing:-.035em;text-wrap:balance;font-variation-settings:"wdth" 92}
+h1,h2{font-family:var(--f-display);font-weight:800;letter-spacing:-.035em;text-wrap:balance;font-variation-settings:"wdth" 100}
 h1 em,h2 em{font-family:var(--f-serif);font-style:italic;font-weight:400;letter-spacing:-.02em;color:var(--glaze);padding-right:.06em}
 h2{font-size:clamp(38px,5.4vw,74px);line-height:.98}
 h3{font-family:var(--f-body)}
@@ -264,7 +264,7 @@ background-size:150% 150%;background-position:0% 0%}
 .stat-card::before{content:"";position:absolute;width:420px;aspect-ratio:1;right:-120px;top:-200px;border-radius:50%;background:conic-gradient(from 90deg,var(--glaze),var(--glaze-2),var(--lilac),var(--glaze));filter:blur(70px);opacity:.55;animation:morph 16s linear infinite;pointer-events:none}
 .stat{position:relative;min-width:0}
 .stat + .stat::before{content:"";position:absolute;left:-10px;top:6px;bottom:6px;width:1px;background:color-mix(in srgb,var(--inv-ink) 16%,transparent)}
-.stat .num{font-family:var(--f-display);font-weight:800;font-size:clamp(38px,5vw,68px);letter-spacing:-.05em;line-height:1;font-variation-settings:"wdth" 85;font-variant-numeric:lining-nums tabular-nums;color:var(--inv-ink)}
+.stat .num{font-family:var(--f-display);font-weight:800;font-size:clamp(38px,5vw,68px);letter-spacing:-.05em;line-height:1;font-variation-settings:"wdth" 100;font-variant-numeric:lining-nums tabular-nums;color:var(--inv-ink)}
 .stat .num small{font-size:.55em;color:var(--glaze-2);margin-left:2px;font-family:var(--f-serif);font-style:italic;font-weight:400}
 .stat .lbl{font-size:13.5px;color:var(--inv-muted);margin-top:12px;line-height:1.4}
 .stat-note{position:relative;grid-column:1/-1;font-family:var(--f-mono);font-size:11.5px;color:var(--inv-muted);margin:4px 0 0;padding-top:18px;border-top:1px solid color-mix(in srgb,var(--inv-ink) 16%,transparent);letter-spacing:.02em}
@@ -325,7 +325,7 @@ background-size:150% 150%;background-position:0% 0%}
 .marquee.rev .track{animation-direction:reverse;animation-duration:52s}
 .marquee:hover .track{animation-play-state:paused}
 .track ul{display:flex;list-style:none;margin:0;padding:0}
-.track li{display:flex;align-items:center;white-space:nowrap;font-family:var(--f-display);font-weight:800;font-size:clamp(32px,5vw,72px);line-height:1.2;letter-spacing:-.04em;padding-right:.5em;font-variation-settings:"wdth" 85}
+.track li{display:flex;align-items:center;white-space:nowrap;font-family:var(--f-display);font-weight:800;font-size:clamp(32px,5vw,72px);line-height:1.2;letter-spacing:-.04em;padding-right:.5em;font-variation-settings:"wdth" 100}
 .track li:nth-child(even){font-family:var(--f-serif);font-weight:400;font-style:italic;letter-spacing:-.02em;color:color-mix(in srgb,var(--on-glaze) 72%,transparent)}
 .track li::after{content:"✦";font-style:normal;font-size:.4em;color:var(--butter);margin-left:.5em}
 .brands .pad-b{padding-bottom:clamp(70px,8vw,112px)}
@@ -575,7 +575,7 @@ html.k3d .stage{display:block}
 .ribbon::before{top:9%;height:44%}
 .ribbon::after{top:45%;height:44%;border-color:rgba(255,226,122,.16)}
 .rb-list{list-style:none;margin:0;padding:0}
-.rb-item{position:absolute;left:0;top:0;display:flex;align-items:center;white-space:nowrap;font-family:var(--f-display);font-weight:800;font-size:clamp(26px,3.2vw,46px);line-height:1;letter-spacing:-.04em;color:var(--on-glaze);font-variation-settings:"wdth" 85;will-change:transform,opacity}
+.rb-item{position:absolute;left:0;top:0;display:flex;align-items:center;white-space:nowrap;font-family:var(--f-display);font-weight:800;font-size:clamp(26px,3.2vw,46px);line-height:1;letter-spacing:-.04em;color:var(--on-glaze);font-variation-settings:"wdth" 100;will-change:transform,opacity}
 .rb-item.it{font-family:var(--f-serif);font-weight:400;font-style:italic;letter-spacing:-.02em}
 .rb-item .logo{height:clamp(30px,3.2vw,46px)}
 .rb-item:hover .logo{background:var(--butter)}
@@ -622,6 +622,15 @@ html.k3d .gift-spot{display:block}
 html.k3d .stat:not(.lit){opacity:1;filter:none}
 .stage,.gift-spot{display:none!important}
 }
+
+/* ---------- fonts v2: rounded display, handwritten accent, Jakarta Sans text ---------- */
+h1 em,h2 em,.wordmark b,.sticker,.ticker li:nth-child(even),.stat .num small,.track li:nth-child(even),.timeline .n,.foot-quote blockquote,.doodle text,.in-c,.rb-item.it{font-style:normal!important;letter-spacing:0!important}
+h1,h2{font-weight:600;letter-spacing:-.01em}
+h1 em,h2 em{font-size:1.1em;line-height:.9}
+.wordmark b{font-size:34px}
+.about-copy p.first{font-family:var(--f-display);font-weight:500;line-height:1.3}
+.email-row .addr{font-family:var(--f-body);font-weight:600;font-size:20px}
+.eyebrow,.stat-note,.proc-time,.svc .spec,.stage .hint,.rb-hint,.kc-hint,.intro b,.in-skip{font-weight:600}
 </style>
 </head>
 <body>
@@ -651,9 +660,9 @@ html.k3d .stat:not(.lit){opacity:1;filter:none}
 <span class="blob b1" aria-hidden="true"></span><span class="blob b2" aria-hidden="true"></span>
 <span class="spark s1" aria-hidden="true">✦</span><span class="spark s2" aria-hidden="true">✦</span><span class="spark s3" aria-hidden="true">✦</span><span class="spark s4" aria-hidden="true">✦</span>
 <div class="hero-copy">
-<p class="eyebrow" data-i18n="hero.eyebrow">Portfolio · Indonesia</p>
+<p class="eyebrow" data-i18n="hero.eyebrow">Portofolio · Indonesia</p>
 <h1 id="hero-title" data-i18n-html="hero.title">UGC &amp; <em>Beauty</em> Content Creator</h1>
-<p class="lede" data-i18n="hero.sub">Konten beauty, haircare, dan lifestyle dari kreator yang benar-benar memakai produknya. Aku tulis, rekam, dan edit sendiri, siap dipakai di akun dan iklan brand kamu.</p>
+<p class="lede" data-i18n="hero.sub">Aku bikin konten beauty, haircare, dan lifestyle dari produk yang beneran aku pakai. Naskah, syuting, sampai editing aku kerjain sendiri, jadi videonya siap dipakai di akun maupun iklan brand kamu.</p>
 <div class="actions">
 <a class="btn btn-primary" href="#work" data-i18n="hero.cta1">Lihat karya</a>
 <a class="btn btn-ghost" href="https://ig.me/m/novita_vero" target="_blank" rel="noopener" data-ratecard data-i18n="hero.cta2">Minta rate card</a>
@@ -714,13 +723,13 @@ html.k3d .stat:not(.lit){opacity:1;filter:none}
 <div class="about-copy">
 <p class="eyebrow" data-i18n="about.eyebrow">Tentang aku</p>
 <h2 id="about-title" data-i18n-html="about.title">Halo, aku <em>Vero.</em></h2>
-<p class="first" data-i18n="about.body1">Aku Vero, UGC creator dari Indonesia. Videoku menjawab hal yang ingin diketahui calon pembeli: enak dipakai atau nggak, hasilnya kelihatan atau nggak, dan cocok buat siapa.</p>
+<p class="first" data-i18n="about.body1">Aku Vero, UGC creator dari Indonesia. Di videoku, aku jawab yang biasanya ditanyain calon pembeli: enak dipakai nggak, hasilnya kelihatan nggak, dan cocoknya buat siapa.</p>
 </div>
 <ul class="points">
-<li><span class="sw cat-makeup" aria-hidden="true"></span><h3 data-i18n="p1.t">Review dari masalah nyata</h3><p data-i18n="p1.d">Kulitku acne-prone dan rambutku sering dicatok. Aku tahu rasanya mencari produk yang benar-benar berhasil.</p></li>
-<li><span class="sw cat-skin" aria-hidden="true"></span><h3 data-i18n="p2.t">Terbiasa kerja dengan brief</h3><p data-i18n="p2.d">Aku teliti soal guideline brand, key message, dan deadline.</p></li>
-<li><span class="sw cat-hair" aria-hidden="true"></span><h3 data-i18n="p3.t">Dua bahasa</h3><p data-i18n="p3.d">Script bahasa Indonesia, English, atau campuran keduanya.</p></li>
-<li><span class="sw cat-life" aria-hidden="true"></span><h3 data-i18n="p4.t">Tampil wajah atau faceless</h3><p data-i18n="p4.d">Talking to camera, voice-over, atau close-up produk tanpa wajah.</p></li>
+<li><span class="sw cat-makeup" aria-hidden="true"></span><h3 data-i18n="p1.t">Review dari masalahku sendiri</h3><p data-i18n="p1.d">Kulitku acne-prone dan rambutku sering kena catokan, jadi aku ngerti capeknya nyari produk yang beneran ngefek.</p></li>
+<li><span class="sw cat-skin" aria-hidden="true"></span><h3 data-i18n="p2.t">Biasa kerja pakai brief</h3><p data-i18n="p2.d">Guideline brand, key message, dan deadline aku cek dari awal.</p></li>
+<li><span class="sw cat-hair" aria-hidden="true"></span><h3 data-i18n="p3.t">Dua bahasa</h3><p data-i18n="p3.d">Script bisa full bahasa Indonesia, full English, atau campur.</p></li>
+<li><span class="sw cat-life" aria-hidden="true"></span><h3 data-i18n="p4.t">Pakai wajah atau faceless</h3><p data-i18n="p4.d">Bisa talking to camera, voice-over, atau close-up produk tanpa wajah.</p></li>
 </ul>
 </div>
 </div>
@@ -730,7 +739,7 @@ html.k3d .stat:not(.lit){opacity:1;filter:none}
 <div class="sec-head">
 <p class="eyebrow" data-i18n="work.eyebrow">Karya pilihan</p>
 <h2 id="work-title" data-i18n-html="work.title">Konten yang sudah <em>tayang</em></h2>
-<p class="sub" data-i18n="work.sub">Video diputar otomatis tanpa suara. Ketuk videonya untuk menyalakan suara.</p>
+<p class="sub" data-i18n="work.sub">Videonya jalan otomatis tanpa suara. Ketuk videonya kalau mau dengar suaranya.</p>
 </div>
 <div class="stage" id="stage" aria-hidden="true"></div>
 <div class="filters" id="filters" role="group" aria-label="Filter"></div>
@@ -752,26 +761,26 @@ html.k3d .stat:not(.lit){opacity:1;filter:none}
 <div class="wrap block">
 <div class="sec-head">
 <p class="eyebrow" data-i18n="services.eyebrow">Layanan</p>
-<h2 id="services-title" data-i18n-html="services.title">Yang bisa aku kerjakan untuk <em>brand kamu</em></h2>
+<h2 id="services-title" data-i18n-html="services.title">Yang bisa aku bikin buat <em>brand kamu</em></h2>
 </div>
 <div class="svc-grid">
 <article class="svc">
 <span class="swatch cat-makeup" aria-hidden="true"></span>
-<p class="spec" data-i18n="s1.spec">MP4 9:16 · 15–60 detik · 1080p</p>
+<p class="spec" data-i18n="s1.spec">MP4 9:16 · 15-60 detik · 1080p</p>
 <h3 data-i18n="s1.t">Video UGC</h3>
-<p class="d" data-i18n="s1.d">Video siap pakai untuk akun dan iklan brand. Termasuk konsep hook, script, syuting, editing, subtitle, dan 1x revisi.</p>
+<p class="d" data-i18n="s1.d">Video siap pakai buat akun dan iklan brand. Udah termasuk ide hook, script, syuting, editing, subtitle, dan 1x revisi.</p>
 </article>
 <article class="svc">
 <span class="swatch cat-hair" aria-hidden="true"></span>
 <p class="spec" data-i18n="s2.spec">TikTok @kertonisme + mirror Instagram</p>
 <h3 data-i18n="s2.t">Video + posting</h3>
-<p class="d" data-i18n="s2.d">Video tayang di akunku, bisa pakai keranjang kuning atau link affiliate, lengkap dengan caption dan hashtag kampanye.</p>
+<p class="d" data-i18n="s2.d">Videonya tayang di akunku, bisa pakai keranjang kuning atau link affiliate, sekalian caption dan hashtag kampanyenya.</p>
 </article>
 <article class="svc">
 <span class="swatch cat-skin" aria-hidden="true"></span>
 <p class="spec" data-i18n="s3.spec">1 video · 3 hook pembuka</p>
 <h3 data-i18n="s3.t">Variasi hook</h3>
-<p class="d" data-i18n="s3.d">Satu video dengan beberapa versi pembuka, supaya brand bisa A/B testing iklan.</p>
+<p class="d" data-i18n="s3.d">Satu video dengan beberapa versi pembuka, jadi brand bisa A/B test iklannya.</p>
 </article>
 </div>
 <div class="addons">
@@ -782,7 +791,7 @@ html.k3d .stat:not(.lit){opacity:1;filter:none}
 <span class="pill">Voice-over</span>
 </div>
 <div class="svc-foot">
-<p data-i18n="services.note">Harga menyesuaikan brief dan jumlah video. Rate card aku kirim lewat DM atau email.</p>
+<p data-i18n="services.note">Harga tergantung brief dan jumlah video. Rate card aku kirim lewat DM atau email.</p>
 <a class="btn btn-ghost" href="https://ig.me/m/novita_vero" target="_blank" rel="noopener" data-ratecard data-i18n="hero.cta2">Minta rate card</a>
 </div>
 </div>
@@ -794,13 +803,13 @@ html.k3d .stat:not(.lit){opacity:1;filter:none}
 <h2 id="process-title" data-i18n-html="process.title">Dari brief sampai <em>file final</em></h2>
 </div>
 <ol class="timeline">
-<li><span class="n">01</span><h3 data-i18n="st1.t">Brief &amp; produk</h3><p data-i18n="st1.d">Kamu kirim brief, key message, dan produk.</p></li>
-<li><span class="n">02</span><h3 data-i18n="st2.t">Konsep &amp; script</h3><p data-i18n="st2.d">Aku kirim ide hook dan script untuk kamu setujui.</p></li>
-<li><span class="n">03</span><h3 data-i18n="st3.t">Syuting &amp; editing</h3><p data-i18n="st3.d">Rekam, edit, subtitle, dan musik sesuai platform.</p></li>
-<li><span class="n">04</span><h3 data-i18n="st4.t">Revisi</h3><p data-i18n="st4.d">Satu kali revisi untuk penyesuaian.</p></li>
-<li><span class="n">05</span><h3 data-i18n="st5.t">File final</h3><p data-i18n="st5.d">MP4 9:16 resolusi tinggi, plus caption kalau diposting.</p></li>
+<li><span class="n">01</span><h3 data-i18n="st1.t">Brief &amp; produk</h3><p data-i18n="st1.d">Kamu kirim brief, key message, dan produknya.</p></li>
+<li><span class="n">02</span><h3 data-i18n="st2.t">Konsep &amp; script</h3><p data-i18n="st2.d">Aku kirim ide hook dan script, kamu tinggal approve.</p></li>
+<li><span class="n">03</span><h3 data-i18n="st3.t">Syuting &amp; editing</h3><p data-i18n="st3.d">Aku rekam dan edit, lengkap dengan subtitle dan musik yang pas buat platformnya.</p></li>
+<li><span class="n">04</span><h3 data-i18n="st4.t">Revisi</h3><p data-i18n="st4.d">Ada 1x revisi kalau masih ada yang perlu disesuaikan.</p></li>
+<li><span class="n">05</span><h3 data-i18n="st5.t">File final</h3><p data-i18n="st5.d">File MP4 9:16 resolusi tinggi, plus caption kalau videonya aku posting.</p></li>
 </ol>
-<p class="proc-time" data-i18n="process.time">Estimasi 3–5 hari kerja setelah produk diterima.</p>
+<p class="proc-time" data-i18n="process.time">Biasanya selesai 3-5 hari kerja setelah produk sampai.</p>
 </div>
 </section>
 <section id="contact" class="contact aura" aria-labelledby="contact-title">
@@ -808,7 +817,7 @@ html.k3d .stat:not(.lit){opacity:1;filter:none}
 <div class="sec-head">
 <p class="eyebrow" data-i18n="contact.eyebrow">Kontak</p>
 <h2 id="contact-title" data-i18n-html="contact.title">Ada produk yang mau <em>di-review?</em></h2>
-<p class="sub" data-i18n="contact.sub">Kirim DM berisi nama brand, produk, dan jumlah video yang kamu butuhkan. Aku balas dengan rate card dan ide konsep.</p>
+<p class="sub" data-i18n="contact.sub">DM aku nama brand, produk, dan berapa video yang kamu butuhin. Nanti aku balas dengan rate card dan ide konsepnya.</p>
 </div>
 <div class="links">
 <a class="link-card" href="https://www.instagram.com/novita_vero/" target="_blank" rel="noopener">
@@ -867,45 +876,45 @@ var CONTACT_EMAIL = "";
 var I18N = {
 id: {
 "nav.work":"Karya","nav.services":"Layanan","nav.contact":"Kontak","cta.collab":"Kerja sama",
-"hero.eyebrow":"Portfolio · Indonesia",
+"hero.eyebrow":"Portofolio · Indonesia",
 "hero.title":"UGC &amp; <em>Beauty</em> Content Creator",
-"hero.sub":"Konten beauty, haircare, dan lifestyle dari kreator yang benar-benar memakai produknya. Aku tulis, rekam, dan edit sendiri, siap dipakai di akun dan iklan brand kamu.",
+"hero.sub":"Aku bikin konten beauty, haircare, dan lifestyle dari produk yang beneran aku pakai. Naskah, syuting, sampai editing aku kerjain sendiri, jadi videonya siap dipakai di akun maupun iklan brand kamu.",
 "hero.cta1":"Lihat karya","hero.cta2":"Minta rate card",
-"rc.msg":"Hai, aku mau kerjasama. Boleh minta ratecard?","rc.toast":"Pesan sudah disalin. Kalau belum muncul di DM Instagram, tinggal tempel ya.",
+"rc.msg":"Hai Vero, aku mau kerja sama. Boleh minta rate card-nya?","rc.toast":"Pesannya udah kesalin. Kalau belum muncul di DM Instagram, tinggal paste aja ya.",
 "chip.life":"Lifestyle & kuliner","chip.lang":"Indonesia + English",
 "hero.note":"Hook asli dari video brand",
 "stats.followers":"Followers TikTok","stats.likes":"Total likes akun","stats.views":"Views · 90 hari terakhir",
 "stats.er":"Engagement rate · 90 hari","stats.brands":"Brand dalam 3 bulan terakhir",
 "stats.note":"Data TikTok @kertonisme dari Metricool, 13 September – 11 Desember 2026.",
 "about.eyebrow":"Tentang aku","about.title":"Halo, aku <em>Vero.</em>",
-"about.body1":"Aku Vero, UGC creator dari Indonesia. Videoku menjawab hal yang ingin diketahui calon pembeli: enak dipakai atau nggak, hasilnya kelihatan atau nggak, dan cocok buat siapa.",
-"p1.t":"Review dari masalah nyata","p1.d":"Kulitku acne-prone dan rambutku sering dicatok. Aku tahu rasanya mencari produk yang benar-benar berhasil.",
-"p2.t":"Terbiasa kerja dengan brief","p2.d":"Aku teliti soal guideline brand, key message, dan deadline.",
-"p3.t":"Dua bahasa","p3.d":"Script bahasa Indonesia, English, atau campuran keduanya.",
-"p4.t":"Tampil wajah atau faceless","p4.d":"Talking to camera, voice-over, atau close-up produk tanpa wajah.",
+"about.body1":"Aku Vero, UGC creator dari Indonesia. Di videoku, aku jawab yang biasanya ditanyain calon pembeli: enak dipakai nggak, hasilnya kelihatan nggak, dan cocoknya buat siapa.",
+"p1.t":"Review dari masalahku sendiri","p1.d":"Kulitku acne-prone dan rambutku sering kena catokan, jadi aku ngerti capeknya nyari produk yang beneran ngefek.",
+"p2.t":"Biasa kerja pakai brief","p2.d":"Guideline brand, key message, dan deadline aku cek dari awal.",
+"p3.t":"Dua bahasa","p3.d":"Script bisa full bahasa Indonesia, full English, atau campur.",
+"p4.t":"Pakai wajah atau faceless","p4.d":"Bisa talking to camera, voice-over, atau close-up produk tanpa wajah.",
 "work.eyebrow":"Karya pilihan","work.title":"Konten yang sudah <em>tayang</em>",
-"work.sub":"Video diputar otomatis tanpa suara. Ketuk videonya untuk menyalakan suara.",
+"work.sub":"Videonya jalan otomatis tanpa suara. Ketuk videonya kalau mau dengar suaranya.",
 "f.all":"Semua","f.makeup":"Makeup","f.skin":"Skincare","f.hair":"Haircare","f.life":"Lifestyle & event",
 "work.watch":"Tonton di TikTok","work.sound":"Nyalakan suara","work.top":"reach tertinggi",
 "brands.eyebrow":"Brand","brands.title":"Brand yang pernah aku <em>buatkan konten</em>",
-"services.eyebrow":"Layanan","services.title":"Yang bisa aku kerjakan untuk <em>brand kamu</em>",
-"s1.spec":"MP4 9:16 · 15–60 detik · 1080p","s1.t":"Video UGC",
-"s1.d":"Video siap pakai untuk akun dan iklan brand. Termasuk konsep hook, script, syuting, editing, subtitle, dan 1x revisi.",
+"services.eyebrow":"Layanan","services.title":"Yang bisa aku bikin buat <em>brand kamu</em>",
+"s1.spec":"MP4 9:16 · 15-60 detik · 1080p","s1.t":"Video UGC",
+"s1.d":"Video siap pakai buat akun dan iklan brand. Udah termasuk ide hook, script, syuting, editing, subtitle, dan 1x revisi.",
 "s2.spec":"TikTok @kertonisme + mirror Instagram","s2.t":"Video + posting",
-"s2.d":"Video tayang di akunku, bisa pakai keranjang kuning atau link affiliate, lengkap dengan caption dan hashtag kampanye.",
+"s2.d":"Videonya tayang di akunku, bisa pakai keranjang kuning atau link affiliate, sekalian caption dan hashtag kampanyenya.",
 "s3.spec":"1 video · 3 hook pembuka","s3.t":"Variasi hook",
-"s3.d":"Satu video dengan beberapa versi pembuka, supaya brand bisa A/B testing iklan.",
+"s3.d":"Satu video dengan beberapa versi pembuka, jadi brand bisa A/B test iklannya.",
 "addons.label":"Tambahan","addons.rights":"Hak pakai untuk iklan","addons.spark":"Kode Spark Ads",
-"services.note":"Harga menyesuaikan brief dan jumlah video. Rate card aku kirim lewat DM atau email.",
+"services.note":"Harga tergantung brief dan jumlah video. Rate card aku kirim lewat DM atau email.",
 "process.eyebrow":"Alur kerja","process.title":"Dari brief sampai <em>file final</em>",
-"st1.t":"Brief & produk","st1.d":"Kamu kirim brief, key message, dan produk.",
-"st2.t":"Konsep & script","st2.d":"Aku kirim ide hook dan script untuk kamu setujui.",
-"st3.t":"Syuting & editing","st3.d":"Rekam, edit, subtitle, dan musik sesuai platform.",
-"st4.t":"Revisi","st4.d":"Satu kali revisi untuk penyesuaian.",
-"st5.t":"File final","st5.d":"MP4 9:16 resolusi tinggi, plus caption kalau diposting.",
-"process.time":"Estimasi 3–5 hari kerja setelah produk diterima.",
+"st1.t":"Brief & produk","st1.d":"Kamu kirim brief, key message, dan produknya.",
+"st2.t":"Konsep & script","st2.d":"Aku kirim ide hook dan script, kamu tinggal approve.",
+"st3.t":"Syuting & editing","st3.d":"Aku rekam dan edit, lengkap dengan subtitle dan musik yang pas buat platformnya.",
+"st4.t":"Revisi","st4.d":"Ada 1x revisi kalau masih ada yang perlu disesuaikan.",
+"st5.t":"File final","st5.d":"File MP4 9:16 resolusi tinggi, plus caption kalau videonya aku posting.",
+"process.time":"Biasanya selesai 3-5 hari kerja setelah produk sampai.",
 "contact.eyebrow":"Kontak","contact.title":"Ada produk yang mau <em>di-review?</em>",
-"contact.sub":"Kirim DM berisi nama brand, produk, dan jumlah video yang kamu butuhkan. Aku balas dengan rate card dan ide konsep.",
+"contact.sub":"DM aku nama brand, produk, dan berapa video yang kamu butuhin. Nanti aku balas dengan rate card dan ide konsepnya.",
 "contact.ig":"DM Instagram","contact.tt":"TikTok utama","contact.tt2":"TikTok review beauty",
 "contact.copy":"Salin","contact.copied":"Tersalin",
 "foot.copy":"© 2026 Vero · Indonesia. Hak cipta dilindungi.",
@@ -915,7 +924,7 @@ en: {
 "nav.work":"Work","nav.services":"Services","nav.contact":"Contact","cta.collab":"Work with me",
 "hero.eyebrow":"Portfolio · Indonesia",
 "hero.title":"UGC &amp; <em>Beauty</em> Content Creator",
-"hero.sub":"Beauty, haircare and lifestyle content from a creator who actually uses the product. I write, shoot and edit every video, ready for your brand's channels and ads.",
+"hero.sub":"I make beauty, haircare and lifestyle content with products I actually use. I write, shoot and edit everything myself, so the videos are ready for your brand's account and ads.",
 "hero.cta1":"See my work","hero.cta2":"Request rate card",
 "rc.msg":"Hi, I'd like to collaborate. Could I get your rate card?","rc.toast":"Message copied. If it isn't in the Instagram DM yet, just paste it.",
 "chip.life":"Lifestyle & food","chip.lang":"Indonesian + English",
@@ -924,34 +933,34 @@ en: {
 "stats.er":"Engagement rate · 90 days","stats.brands":"Brands in the last 3 months",
 "stats.note":"TikTok @kertonisme data from Metricool, 13 September – 11 December 2026.",
 "about.eyebrow":"About","about.title":"Hi, I'm <em>Vero.</em>",
-"about.body1":"I'm Vero, a UGC creator based in Indonesia. My videos answer what a shopper wants to know: does it feel good to use, do the results show, and who is it for.",
-"p1.t":"Reviews from real problems","p1.d":"I have acne-prone skin and heat-styled hair, so I know what it's like to look for products that actually work.",
-"p2.t":"Used to working from a brief","p2.d":"I pay close attention to brand guidelines, key messages and deadlines.",
-"p3.t":"Two languages","p3.d":"Scripts in Indonesian, English, or a mix of both.",
+"about.body1":"I'm Vero, a UGC creator from Indonesia. My videos answer what shoppers usually ask: how it feels to use, whether the results show, and who it suits.",
+"p1.t":"Reviews from my own problems","p1.d":"My skin is acne-prone and I heat-style my hair a lot, so I know how tiring it is to find products that actually work.",
+"p2.t":"Used to working with briefs","p2.d":"I check the brand guidelines, key message and deadline before I start.",
+"p3.t":"Two languages","p3.d":"Scripts in Indonesian, English, or a mix.",
 "p4.t":"On camera or faceless","p4.d":"Talking to camera, voice-over, or product close-ups without my face.",
 "work.eyebrow":"Selected work","work.title":"Content that's already <em>live</em>",
-"work.sub":"Videos play automatically on mute. Tap a video to turn the sound on.",
+"work.sub":"Videos autoplay on mute. Tap one to hear it.",
 "f.all":"All","f.makeup":"Makeup","f.skin":"Skincare","f.hair":"Haircare","f.life":"Lifestyle & events",
 "work.watch":"Watch on TikTok","work.sound":"Turn sound on","work.top":"highest reach",
 "brands.eyebrow":"Brands","brands.title":"Brands I've <em>made content for</em>",
 "services.eyebrow":"Services","services.title":"What I can make for <em>your brand</em>",
-"s1.spec":"MP4 9:16 · 15–60 sec · 1080p","s1.t":"UGC video",
-"s1.d":"Ready-to-use video for your brand's channels and ads. Includes hook concept, script, filming, editing, subtitles and one round of revisions.",
+"s1.spec":"MP4 9:16 · 15-60 sec · 1080p","s1.t":"UGC video",
+"s1.d":"Videos ready for your brand's account and ads. Hook idea, script, filming, editing, subtitles and one revision are included.",
 "s2.spec":"TikTok @kertonisme + Instagram mirror","s2.t":"Video + posting",
-"s2.d":"The video goes live on my account, with a TikTok Shop cart or affiliate link if needed, plus the campaign caption and hashtags.",
+"s2.d":"The video goes live on my account with a TikTok Shop cart or affiliate link if you need one, plus your campaign caption and hashtags.",
 "s3.spec":"1 video · 3 opening hooks","s3.t":"Hook variations",
-"s3.d":"One video with several opening versions, so your team can A/B test ads.",
+"s3.d":"One video with several openings, so your team can A/B test the ads.",
 "addons.label":"Add-ons","addons.rights":"Ad usage rights","addons.spark":"Spark Ads code",
-"services.note":"Pricing depends on the brief and the number of videos. I'll send my rate card by DM or email.",
+"services.note":"Pricing depends on the brief and how many videos you need. I'll send my rate card by DM or email.",
 "process.eyebrow":"How we work","process.title":"From brief to <em>final file</em>",
 "st1.t":"Brief & product","st1.d":"You send the brief, key message and product.",
-"st2.t":"Concept & script","st2.d":"I send hook ideas and a script for your approval.",
-"st3.t":"Shoot & edit","st3.d":"Filming, editing, subtitles and music for the platform.",
-"st4.t":"Revision","st4.d":"One round of revisions for adjustments.",
-"st5.t":"Final file","st5.d":"High-res 9:16 MP4, plus the caption if I'm posting it.",
-"process.time":"Usually 3–5 working days after the product arrives.",
+"st2.t":"Concept & script","st2.d":"I send hook ideas and a script for you to approve.",
+"st3.t":"Shoot & edit","st3.d":"I film and edit, with subtitles and music that suit the platform.",
+"st4.t":"Revision","st4.d":"One revision if anything needs adjusting.",
+"st5.t":"Final file","st5.d":"A high-res 9:16 MP4, plus the caption if I'm posting it.",
+"process.time":"Usually done 3-5 working days after the product arrives.",
 "contact.eyebrow":"Contact","contact.title":"Got a product you'd like <em>reviewed?</em>",
-"contact.sub":"Send a DM with your brand name, the product and how many videos you need. I'll reply with my rate card and a concept idea.",
+"contact.sub":"DM me your brand name, the product and how many videos you need. I'll reply with my rate card and a concept idea.",
 "contact.ig":"Instagram DM","contact.tt":"Main TikTok","contact.tt2":"Beauty review TikTok",
 "contact.copy":"Copy","contact.copied":"Copied",
 "foot.copy":"© 2026 Vero · Indonesia. All rights reserved.",
