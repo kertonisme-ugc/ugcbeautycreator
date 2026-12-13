@@ -1011,7 +1011,7 @@ var WORKS = [
 {cat:"life", brand:"Dodam", prod:"Aplikasi belajar bahasa Korea", hook:"Belajar Korea nggak harus ribet!!", fmt:{id:"Demo aplikasi",en:"App demo"}, vid:"belajar-korea"}
 ];
 WORKS.sort(function(a,b){ return (b.vid ? 1 : 0) - (a.vid ? 1 : 0); });
-var HAS_VID = false;
+var HAS_VID = true; // the videos/ folder is published
 function visibleWorks(){ return WORKS.filter(function(w){ return HAS_VID || w.id; }); }
 var CATS = ["all","makeup","skin","hair","life"];
 var CAT_CLASS = {makeup:"cat-makeup", hair:"cat-hair", skin:"cat-skin", life:"cat-life"};
@@ -1122,18 +1122,15 @@ try { navigator.clipboard.writeText(CONTACT_EMAIL).then(done, fallback); } catch
 });
 }
 applyLang();
-// Videos are switched on only when the videos/ folder is actually published.
-try {
-fetch("videos/kundal.jpg", {method:"HEAD", cache:"no-store"}).then(function(r){
-if (!r.ok) return;
-HAS_VID = true;
-document.querySelectorAll(".stack .frame video").forEach(function(v){
-v.parentNode.classList.add("has-video"); v.hidden = false; v.preload = "auto";
-if (!REDUCE) { var p = v.play(); if (p && p.catch) p.catch(function(){}); }
-});
-renderFilters(); renderWorks();
-}).catch(function(){});
-} catch(e) {}
+// Hero phone videos: on right away, and paused while the hero is off screen (phones decode fewer videos at once)
+(function(){
+var hv = document.querySelectorAll(".stack .frame video");
+hv.forEach(function(v){ v.parentNode.classList.add("has-video"); v.hidden = false; v.preload = "auto"; });
+function heroPlay(on){ hv.forEach(function(v){ if (on && !REDUCE) { var p = v.play(); if (p && p.catch) p.catch(function(){}); } else { v.pause(); } }); }
+var st = document.querySelector(".stack");
+if (st && "IntersectionObserver" in window) new IntersectionObserver(function(es){ heroPlay(es[0].isIntersecting); }, {threshold: 0.15}).observe(st);
+else heroPlay(true);
+})();
 })();
 </script>
 <script>
@@ -1423,6 +1420,34 @@ if (sc && "IntersectionObserver" in window) {
   }, {threshold: 0.5});
   so.observe(sc);
 }
+})();
+</script>
+<style>
+.show-all{display:flex;justify-content:center;margin:26px 0 4px}.show-all[hidden]{display:none}
+.show-all button{font:700 16px/1 var(--f-body);padding:16px 28px;min-height:48px;border:0;border-radius:999px;background:var(--glaze);color:#fff;cursor:pointer;box-shadow:0 14px 28px -14px rgba(227,18,90,.75)}
+.show-all button:hover{filter:brightness(1.06)}
+</style>
+<script>
+// "Lihat semua" whenever a category is active, so nobody thinks there are only a few videos
+(function(){
+var grid = document.getElementById("work-grid"), box = document.getElementById("filters");
+if (!grid || !box) return;
+var wrap = document.createElement("div"); wrap.className = "show-all"; wrap.hidden = true;
+var b = document.createElement("button"); b.type = "button"; wrap.appendChild(b);
+grid.parentNode.insertBefore(wrap, grid.nextSibling);
+function sync(){
+  var all = box.querySelector('.chip[data-cat="all"]');
+  var cnt = all && all.querySelector(".count") ? all.querySelector(".count").textContent : "";
+  b.textContent = document.documentElement.lang === "en" ? "See all " + cnt + " videos" : "Lihat semua " + cnt + " video";
+  wrap.hidden = !all || all.getAttribute("aria-pressed") === "true";
+}
+b.addEventListener("click", function(){
+  var all = box.querySelector('.chip[data-cat="all"]'); if (all) all.click();
+  var w = document.getElementById("work"); if (w) w.scrollIntoView({behavior: "smooth", block: "start"});
+});
+new MutationObserver(sync).observe(box, {subtree: true, childList: true, attributes: true, attributeFilter: ["aria-pressed"]});
+new MutationObserver(sync).observe(document.documentElement, {attributes: true, attributeFilter: ["lang"]});
+sync();
 })();
 </script>
 <script type="module" src="kerto3d-sb.js"></script>
