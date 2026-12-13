@@ -394,8 +394,10 @@ function init(T, makeRoom) {
       const chip = document.querySelector('#filters .chip[data-cat="' + (stSel === cat ? 'all' : cat) + '"]');
       if (chip) chip.click();
     };
+    let lastScroll = 0;
+    addEventListener('scroll', () => { lastScroll = performance.now(); }, { passive: true });
     stageEl.addEventListener('pointerdown', (e) => {
-      stDrag = { x: e.clientX, y: e.clientY, a: stAng, moved: false };
+      stDrag = { x: e.clientX, y: e.clientY, a: stAng, moved: false, noTap: performance.now() - lastScroll < 450, t: performance.now(), touch: e.pointerType !== 'mouse' };
       try { stageEl.setPointerCapture(e.pointerId); } catch (_) {}
       wake();
     });
@@ -403,13 +405,16 @@ function init(T, makeRoom) {
       if (stDrag) {
         const dx = e.clientX - stDrag.x;
         if (Math.abs(dx) > 6) { stDrag.moved = true; stageEl.classList.add('drag'); }
+        if (Math.abs(e.clientY - stDrag.y) > 8) stDrag.noTap = true;
         if (stDrag.moved) stAng = stDrag.a + dx / Math.max(120, stageEl.clientWidth * 0.34);
       } else stHover = pick(e.clientX, e.clientY);
       wake();
     });
     const end = (e) => {
       if (!stDrag) return;
-      if (!stDrag.moved) { const i = pick(e.clientX, e.clientY); if (i >= 0) select(pods[i].cat); }
+      // only a real tap filters: no drag, no vertical swipe, not a long press, not the tap that stops a scroll
+      const tap = !stDrag.moved && !stDrag.noTap && (!stDrag.touch || performance.now() - stDrag.t < 450);
+      if (tap) { const i = pick(e.clientX, e.clientY); if (i >= 0) select(pods[i].cat); }
       stDrag = null; stageEl.classList.remove('drag');
     };
     stageEl.addEventListener('pointerup', end); stageEl.addEventListener('pointercancel', () => { stDrag = null; stageEl.classList.remove('drag'); });
