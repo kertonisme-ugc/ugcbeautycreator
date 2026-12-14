@@ -721,7 +721,6 @@ h1 em,h2 em{font-size:1em;font-weight:500}
 <div class="stat"><div class="num">3.8%</div><div class="lbl" data-i18n="stats.er">Engagement rate TikTok · 90 hari</div></div>
 <div class="stat"><div class="num">21</div><div class="lbl" data-i18n="stats.brands">Brand · 3 bulan terakhir</div></div>
 <div class="stat stat-x"><div class="num">275</div><div class="lbl" data-i18n="stats.thFollowers">Followers Threads</div></div>
-<div class="stat stat-x"><div class="num">18</div><div class="lbl" data-i18n="stats.ytSubs">Subscribers YouTube</div></div>
 <div class="stat stat-x"><div class="num">51.3K</div><div class="lbl" data-i18n="stats.ytViews">Views YouTube · 90 hari terakhir</div></div>
 <p class="stat-note" data-i18n="stats.note">Data TikTok @kertonisme, Threads @novita_vero dan YouTube @kertonisme dari Metricool, 15 September – 13 Desember 2026.</p>
 </div>
@@ -895,7 +894,7 @@ id: {
 "hero.note":"Hook asli dari video brand",
 "stats.followers":"Followers TikTok","stats.likes":"Total likes TikTok","stats.views":"Views TikTok · 90 hari terakhir",
 "stats.er":"Engagement rate TikTok · 90 hari","stats.brands":"Brand · 3 bulan terakhir",
-"stats.thFollowers":"Followers Threads","stats.ytSubs":"Subscribers YouTube","stats.ytViews":"Views YouTube · 90 hari terakhir",
+"stats.thFollowers":"Followers Threads","stats.ytViews":"Views YouTube · 90 hari terakhir",
 "stats.note":"Data TikTok @kertonisme, Threads @novita_vero dan YouTube @kertonisme dari Metricool, 15 September – 13 Desember 2026.",
 "about.eyebrow":"Tentang aku","about.title":"Halo, aku <em>Vero.</em>",
 "about.body1":"UGC creator dari Indonesia. Videoku jawab yang biasa ditanya calon pembeli: enak dipakai nggak, hasilnya kelihatan nggak, cocoknya buat siapa.",
@@ -942,7 +941,7 @@ en: {
 "hero.note":"Real hooks from brand videos",
 "stats.followers":"TikTok followers","stats.likes":"Total TikTok likes","stats.views":"TikTok views · last 90 days",
 "stats.er":"TikTok engagement rate · 90 days","stats.brands":"Brands · last 3 months",
-"stats.thFollowers":"Threads followers","stats.ytSubs":"YouTube subscribers","stats.ytViews":"YouTube views · last 90 days",
+"stats.thFollowers":"Threads followers","stats.ytViews":"YouTube views · last 90 days",
 "stats.note":"TikTok @kertonisme, Threads @novita_vero and YouTube @kertonisme data from Metricool, 15 September – 13 December 2026.",
 "about.eyebrow":"About","about.title":"Hi, I'm <em>Vero.</em>",
 "about.body1":"UGC creator from Indonesia. My videos answer what shoppers ask: how it feels, whether the results show, who it suits.",
@@ -1462,13 +1461,13 @@ sync();
 .work .frame.has-video.needs-tap .tp{position:absolute;left:50%;top:50%;z-index:4;display:grid;place-items:center;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:color-mix(in srgb,var(--cap-bg) 74%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 8px 20px -10px rgba(36,6,15,.5);pointer-events:none}
 .work .frame .tp::before{content:"";border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent var(--cap-fg);margin-left:4px}
 /* statistik multi-platform */
-.stat-card{grid-template-columns:repeat(15,minmax(0,1fr))}
-.stat{grid-column:span 3}
+.stat-card{grid-template-columns:repeat(10,minmax(0,1fr))}
+.stat{grid-column:span 2}
 .stat.stat-x{grid-column:span 5}
 .stat:nth-child(6){--jelly:#E3EEFF}
 .stat:nth-child(7){--jelly:#FFE0E0}
 .stat:nth-child(8){--jelly:#FCE7F7}
-@media (max-width:760px){.stat-card{grid-template-columns:repeat(6,minmax(0,1fr))}.stat:nth-child(-n+2){grid-column:span 3}.stat:nth-child(n+3),.stat.stat-x{grid-column:span 2}}
+@media (max-width:760px){.stat-card{grid-template-columns:repeat(6,minmax(0,1fr))}.stat:nth-child(-n+2){grid-column:span 3}.stat:nth-child(n+3){grid-column:span 2}.stat.stat-x{grid-column:span 3}}
 </style>
 <script>
 // Video & tap di HP, termasuk browser di dalam aplikasi (TikTok, Instagram, dll.):
